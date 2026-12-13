@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Подготовка к ЕГЭ по информатике</title>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #202936;
+      --muted: #687586;
+      --border: #e1e6ed;
+      --accent: #496b9a;
+      --accent-dark: #36547d;
+      --accent-soft: #eaf0f8;
+      --success: #24784d;
+      --success-bg: #eaf6ef;
+      --error: #b34242;
+      --error-bg: #fff0ef;
+      --shadow: 0 8px 24px rgba(31, 45, 61, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    button, input { font: inherit; }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 56px;
+    }
+
+    header { margin-bottom: 26px; }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 750;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 4vw, 2.45rem);
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+    }
+
+    .subtitle {
+      max-width: 680px;
+      margin: 12px 0 0;
+      color: var(--muted);
+    }
+
+    .panel, .section-card, .prototype-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .navigation {
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 14px;
+    }
+
+    .section-heading h2, .section-heading h3 {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .task-count {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .task-grid {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .task-button {
+      min-height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 700;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .task-button:hover { border-color: var(--accent); }
+    .task-button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .section-card { padding: 22px; }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+    }
+
+    .section-description {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .theory-preview {
+      padding: 15px;
+      margin-bottom: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+    }
+
+    .primary-button, .secondary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 650;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .primary-button {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: white;
+    }
+    .primary-button:hover { background: var(--accent-dark); }
+
+    .secondary-button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .secondary-button:hover { border-color: var(--accent); }
+
+    .theory-content {
+      display: none;
+      margin-top: 15px;
+      padding: 16px;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      background: var(--accent-soft);
+      white-space: pre-wrap;
+    }
+    .theory-content.visible { display: block; }
+
+    .practice-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .prototype-card {
+      padding: 18px;
+      box-shadow: none;
+    }
+
+    .prototype-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .prototype-topline h4 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .prototype-tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .task-text { margin: 0 0 15px; }
+
+    .answer-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+      font-weight: 650;
+    }
+
+    .answer-input {
+      width: 100%;
+      min-height: 43px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      outline: none;
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+    .answer-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(73, 107, 154, 0.12);
+    }
+
+    .prototype-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .status {
+      min-height: 24px;
+      margin: 10px 0 0;
+      font-size: 0.9rem;
+      font-weight: 650;
+    }
+    .status.correct { color: var(--success); }
+    .status.incorrect, .status.empty { color: var(--error); }
+
+    .solution {
+      display: none;
+      margin-top: 13px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+    }
+    .solution.visible { display: block; }
+    .solution p { margin: 0 0 8px; }
+    .solution p:last-child { margin-bottom: 0; }
+    .solution strong { color: var(--accent-dark); }
+
+    footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.83rem;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .content-grid { grid-template-columns: 1fr; }
+      .task-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .page { width: min(100% - 22px, 620px); padding-top: 24px; }
+      .navigation, .section-card { padding: 16px; }
+    }
+
+    @media (max-width: 380px) {
+      .task-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .prototype-card { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="eyebrow">Учебный проект · ЕГЭ</p>
+      <h1>Подготовка к ЕГЭ по информатике</h1>
+      <p class="subtitle">Выбирай номер задания, повторяй теорию и тренируйся на прототипах. Материалы можно редактировать прямо в коде сайта.</p>
+    </header>
+
+    <nav class="panel navigation" aria-label="Выбор номера задания">
+      <div class="section-heading">
+        <h2>Номер задания</h2>
+        <span class="task-count">Задания 1–27</span>
+      </div>
+      <div class="task-grid" id="taskGrid"></div>
+    </nav>
+
+    <div class="content-grid">
+      <section class="section-card" aria-labelledby="theoryHeading">
+        <h2 class="section-title" id="theoryHeading">Теория</h2>
+        <p class="section-description" id="theoryDescription">Краткий конспект по выбранному заданию.</p>
+        <div class="theory-preview">Здесь будет собрана основная информация, формулы, алгоритмы и полезные замечания.</div>
+        <button class="primary-button" id="theoryToggle" type="button" aria-expanded="false">Показать конспект</button>
+        <div class="theory-content" id="theoryContent"></div>
+      </section>
+
+      <section class="section-card" aria-labelledby="practiceHeading">
+        <h2 class="section-title" id="practiceHeading">Практика</h2>
+        <p class="section-description" id="practiceDescription">Реши прототипы и проверь свои ответы.</p>
+        <div class="practice-list" id="practiceList"></div>
+      </section>
+    </div>
+
+    <footer>Материалы сайта предназначены для самостоятельной подготовки.</footer>
+  </main>
+
+  <script>
+    /*
+      ВСЕ УЧЕБНЫЕ ДАННЫЕ ХРАНЯТСЯ НИЖЕ В ОБЪЕКТЕ examData.
+
+      Для каждого номера:
+      - theory — текст конспекта;
+      - prototypes — массив карточек с заданиями;
+      - task — условие задания;
+      - answer — правильный ответ (сравнение без учёта регистра и лишних пробелов);
+      - explanation — разбор решения;
+      - solution — текст ответа, который увидит ученик.
+
+      Чтобы добавить прототип, скопируй один объект внутри prototypes и измени его поля.
+    */
+
+    const examData = {};
+
+    // Создаём каркас для всех 27 номеров. Заглушки можно постепенно заменять своими материалами.
+    for (let number = 1; number <= 27; number++) {
+      examData[number] = {
+        theory: `Конспект по заданию №${number}.\n\nЗамените этот текст своим материалом: определения, правила, формулы, алгоритмы и примеры.`,
+        prototypes: [
+          {
+            task: `Прототип 1 для задания №${number}.\n\nВставьте сюда условие задачи. При необходимости можно использовать несколько строк.`,
+            answer: "ответ",
+            explanation: "Добавьте сюда пошаговый разбор решения: объясните идею, основные действия и способ проверки.",
+            solution: "ответ"
+          },
+          {
+            task: `Прототип 2 для задания №${number}.\n\nВставьте сюда условие второго прототипа.`,
+            answer: "ответ",
+            explanation: "Добавьте сюда разбор второго прототипа.",
+            solution: "ответ"
+          },
+          {
+            task: `Прототип 3 для задания №${number}.\n\nВставьте сюда условие третьего прототипа.`,
+            answer: "ответ",
+            explanation: "Добавьте сюда разбор третьего прототипа.",
+            solution: "ответ"
+          }
+        ]
+      };
+    }
+
+    const taskGrid = document.getElementById("taskGrid");
+    const theoryDescription = document.getElementById("theoryDescription");
+    const theoryToggle = document.getElementById("theoryToggle");
+    const theoryContent = document.getElementById("theoryContent");
+    const practiceDescription = document.getElementById("practiceDescription");
+    const practiceList = document.getElementById("practiceList");
+
+    let activeTaskNumber = 1;
+    let theoryIsOpen = false;
+
+    // Нормализуем ответы: убираем пробелы по краям, приводим к нижнему регистру
+    // и заменяем несколько пробелов подряд одним. Остальные символы сохраняются.
+    function normalizeAnswer(value) {
+      return String(value)
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+    }
+
+    // Создаём кнопки выбора номеров от 1 до 27.
+    function renderTaskNavigation() {
+      taskGrid.innerHTML = "";
+
+      for (let number = 1; number <= 27; number++) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "task-button";
+        button.textContent = number;
+        button.setAttribute("aria-label", `Задание ${number}`);
+        button.setAttribute("aria-pressed", number === activeTaskNumber ? "true" : "false");
+
+        if (number === activeTaskNumber) {
+          button.classList.add("active");
+        }
+
+        button.addEventListener("click", () => selectTask(number));
+        taskGrid.appendChild(button);
+      }
+    }
+
+    // Переключаем выбранный номер и обновляем теорию и практику.
+    function selectTask(number) {
+      if (!examData[number]) return;
+
+      activeTaskNumber = number;
+      theoryIsOpen = false;
+      renderTaskNavigation();
+      renderTheory();
+      renderPractice();
+    }
+
+    function renderTheory() {
+      const data = examData[activeTaskNumber];
+
+      theoryDescription.textContent = `Конспект и основные правила для задания №${activeTaskNumber}.`;
+      theoryContent.textContent = data.theory;
+      theoryContent.classList.remove("visible");
+      theoryToggle.textContent = "Показать конспект";
+      theoryToggle.setAttribute("aria-expanded", "false");
+    }
+
+    // Открываем или скрываем конспект по нажатию кнопки.
+    theoryToggle.addEventListener("click", () => {
+      theoryIsOpen = !theoryIsOpen;
+      theoryContent.classList.toggle("visible", theoryIsOpen);
+      theoryToggle.textContent = theoryIsOpen ? "Скрыть конспект" : "Показать конспект";
+      theoryToggle.setAttribute("aria-expanded", String(theoryIsOpen));
+    });
+
+    function renderPractice() {
+      const data = examData[activeTaskNumber];
+      practiceDescription.textContent = `Задание №${activeTaskNumber}: ${data.prototypes.length} прототип(а/ов) для тренировки.`;
+      practiceList.innerHTML = "";
+
+      data.prototypes.forEach((prototype, index) => {
+        const card = document.createElement("article");
+        card.className = "prototype-card";
+
+        const topLine = document.createElement("div");
+        topLine.className = "prototype-topline";
+
+        const title = document.createElement("h4");
+        title.textContent = `Прототип ${index + 1}`;
+
+        const tag = document.createElement("span");
+        tag.className = "prototype-tag";
+        tag.textContent = `Задание ${activeTaskNumber}`;
+
+        topLine.append(title, tag);
+
+        const taskText = document.createElement("p");
+        taskText.className = "task-text";
+        taskText.textContent = prototype.task;
+
+        const inputId = `answer-${activeTaskNumber}-${index}`;
+        const answerLabel = document.createElement("label");
+        answerLabel.className = "answer-label";
+        answerLabel.htmlFor = inputId;
+        answerLabel.textContent = "Твой ответ";
+
+        const input = document.createElement("input");
+        input.className = "answer-input";
+        input.id = inputId;
+        input.type = "text";
+        input.placeholder = "Введи ответ";
+        input.autocomplete = "off";
+
+        const actions = document.createElement("div");
+        actions.className = "prototype-actions";
+
+        const checkButton = document.createElement("button");
+        checkButton.type = "button";
+        checkButton.className = "primary-button";
+        checkButton.textContent = "Проверить";
+
+        const solutionButton = document.createElement("button");
+        solutionButton.type = "button";
+        solutionButton.className = "secondary-button";
+        solutionButton.textContent = "Показать разбор и ответ";
+        solutionButton.setAttribute("aria-expanded", "false");
+
+        const status = document.createElement("p");
+        status.className = "status";
+        status.setAttribute("aria-live", "polite");
+
+        const solution = document.createElement("div");
+        solution.className = "solution";
+
+        const explanation = document.createElement("p");
+        const explanationTitle = document.createElement("strong");
+        explanationTitle.textContent = "Разбор: ";
+        explanation.append(explanationTitle, document.createTextNode(prototype.explanation));
+
+        const answer = document.createElement("p");
+        const answerTitle = document.createElement("strong");
+        answerTitle.textContent = "Правильный ответ: ";
+        answer.append(answerTitle, document.createTextNode(prototype.solution));
+
+        solution.append(explanation, answer);
+
+        // Проверка пустого, правильного или неправильного ответа.
+        checkButton.addEventListener("click", () => {
+          const userAnswer = normalizeAnswer(input.value);
+          const correctAnswer = normalizeAnswer(prototype.answer);
+
+          status.className = "status";
+
+          if (userAnswer === "") {
+            status.textContent = "Введи ответ перед проверкой.";
+            status.classList.add("empty");
+          } else if (userAnswer === correctAnswer) {
+            status.textContent = "Верно! Отличная работа.";
+            status.classList.add("correct");
+          } else {
+            status.textContent = "Пока неверно. Попробуй ещё раз.";
+            status.classList.add("incorrect");
+          }
+        });
+
+        // Разбор можно открыть и закрыть независимо от проверки ответа.
+        solutionButton.addEventListener("click", () => {
+          const isOpen = solution.classList.toggle("visible");
+          solutionButton.textContent = isOpen ? "Скрыть разбор и ответ" : "Показать разбор и ответ";
+          solutionButton.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        // При изменении ответа убираем старый статус, чтобы он не вводил в заблуждение.
+        input.addEventListener("input", () => {
+          status.textContent = "";
+          status.className = "status";
+        });
+
+        actions.append(checkButton, solutionButton);
+        card.append(topLine, taskText, answerLabel, input, actions, status, solution);
+        practiceList.appendChild(card);
+      });
+    }
+
+    // Первоначальная отрисовка сайта: выбрано задание №1.
+    renderTaskNavigation();
+    renderTheory();
+    renderPractice();
+  </script>
+</body>
+</html>
